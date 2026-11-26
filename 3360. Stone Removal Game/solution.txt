@@ -1,0 +1,11 @@
+class Solution {
+    public boolean canAliceWin(int n) {
+        int turn=0,remove=10;
+        while(n>=remove){
+            n-=remove;
+            remove--;
+            turn=turn==0?1:0;
+        }
+        return turn==1;
+    }
+}
