@@ -1,0 +1,17 @@
+class Solution {
+    public String resultingString(String s) {
+        ArrayDeque<Integer>st=new ArrayDeque<>();
+        for(int i=0;i<s.length();i++){
+            int curr=(int)(s.charAt(i)-'a');
+            int prev=(curr-1+26)%26,next=(curr+1)%26;
+            if(!st.isEmpty()&&(st.peek()==prev||st.peek()==next))st.pop();
+            else st.push(curr);
+        }
+        if(st.isEmpty())return "";
+        StringBuilder sb=new StringBuilder("");
+        while(!st.isEmpty()){
+            sb.append((char)('a'+st.pop()));
+        }
+        return sb.reverse().toString();
+    }
+}
